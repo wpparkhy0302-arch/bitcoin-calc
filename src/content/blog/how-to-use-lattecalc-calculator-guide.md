@@ -33,7 +33,7 @@ The [LatteCalc calculator](/) answers one specific question: if you took a recur
 
 You can also drag the underlying slider (5% to 60%) to any custom value between these presets — selecting a preset button snaps the slider to that exact value, while manually dragging the slider shows you which named range you're closest to.
 
-A full explanation of how these four tiers were chosen, and how to pick one that matches your own assumptions, is covered in [Bear, Base, Bull, Hyperbull: Understanding the Four Growth Scenarios](/bear-base-bull-hyperbull-scenarios-explained).
+A full explanation of how these four tiers were chosen, and how to pick one that matches your own assumptions, is covered in [Bear, Base, Bull, Hyperbull: Understanding the Four Growth Scenarios](/blog/bear-base-bull-hyperbull-scenarios-explained).
 
 ## Section 3: Reading Your Results
 

@@ -135,55 +135,13 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
       <ul>
         <li>Live BTC price via CoinGecko API (refreshed every 60 seconds)</li>
         <li>Four growth scenarios: Bear, Base, Bull, Hyperbull</li>
-        <li>Support for USD, KRW, JPY, EUR, and GBP</li>
+        <li>11 currencies, including USD, EUR, KRW, JPY, GBP and INR</li>
         <li>Shareable results for social media</li>
       </ul>
 
       <h3>Disclaimer</h3>
       <p>LatteCalc is a hypothetical modeling tool for <strong>educational and entertainment purposes only</strong>. All projections are speculative. Past Bitcoin performance does not guarantee future results. Bitcoin is a highly volatile asset — do not make investment decisions based solely on this calculator. Please consult a qualified financial advisor.</p>
     </div>
-  </div>
-
-  <div class="section">
-    <div class="section-title">Support This Project</div>
-    <div class="prose">
-      <p>LatteCalc is free to use and always will be. If it helped you think differently about a habit or a purchase, you're welcome to send a tip to any of the addresses below. Click "Copy" to grab one.</p>
-    </div>
-    <div class="wallet-list">
-      <div class="wallet-item">
-        <div class="wallet-icon">₿</div>
-        <div class="wallet-info">
-          <div class="wallet-label">Bitcoin</div>
-          <div class="wallet-addr" id="addr-btc">bc1q3nk3fm66477ug2rpy68zmz0kuh4f89xk82lwqr</div>
-        </div>
-        <button class="btn-wallet-copy" onclick="copyWallet('addr-btc',this)">Copy</button>
-      </div>
-      <div class="wallet-item">
-        <div class="wallet-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512" width="12" height="19" fill="currentColor"><path d="M311.9 260.8L160 353.6 8 260.8 160 0l151.9 260.8zM160 383.4L8 290.6 160 512l152-221.4-152 92.8z"/></svg></div>
-        <div class="wallet-info">
-          <div class="wallet-label">Ethereum</div>
-          <div class="wallet-addr" id="addr-eth">0xfa72F4A7cC80D116685b7d25E6b13840c8fC2715</div>
-        </div>
-        <button class="btn-wallet-copy" onclick="copyWallet('addr-eth',this)">Copy</button>
-      </div>
-      <div class="wallet-item">
-        <div class="wallet-icon">◎</div>
-        <div class="wallet-info">
-          <div class="wallet-label">Solana</div>
-          <div class="wallet-addr" id="addr-sol">8xraZfsmzJUgLdHYsiruwZDGPux8wGrP1RXVQpb8QHzQ</div>
-        </div>
-        <button class="btn-wallet-copy" onclick="copyWallet('addr-sol',this)">Copy</button>
-      </div>
-      <div class="wallet-item">
-        <div class="wallet-icon">⚡</div>
-        <div class="wallet-info">
-          <div class="wallet-label">Bitcoin (Lightning)</div>
-          <div class="wallet-addr" id="addr-ln">scrappypurple954@walletofsatoshi.com</div>
-        </div>
-        <button class="btn-wallet-copy" onclick="copyWallet('addr-ln',this)">Copy</button>
-      </div>
-    </div>
-    <p class="tip-phantom">👻 Phantom Wallet</p>
   </div>
 
   <div class="cta-box">
@@ -205,15 +163,5 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
   <p>© 2026 LatteCalc · For informational purposes only · Not financial advice</p>
 </footer>
 
-<script is:inline>
-async function copyWallet(id, btn){
-  const v = document.getElementById(id).textContent.trim();
-  try{
-    await navigator.clipboard.writeText(v);
-    btn.textContent='Copied!'; btn.classList.add('done');
-    setTimeout(()=>{ btn.textContent='Copy'; btn.classList.remove('done') },2000);
-  }catch(e){}
-}
-</script>
 </body>
 </html>

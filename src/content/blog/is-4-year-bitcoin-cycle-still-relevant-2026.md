@@ -48,7 +48,7 @@ If you've read this far expecting a final verdict, the honest bottom line is tha
 
 ## Explore the Historical Pattern Yourself
 
-See the detailed cycle-by-cycle price history in [Bitcoin's Halving Cycle History](/bitcoin-halving-cycle-price-history), and model a long-term accumulation plan that doesn't depend on correctly timing any single cycle using the [Freedom Planner](/freedom).
+See the detailed cycle-by-cycle price history in [Bitcoin's Halving Cycle History](/blog/bitcoin-halving-cycle-price-history), and model a long-term accumulation plan that doesn't depend on correctly timing any single cycle using the [Freedom Planner](/freedom).
 
 ---
 

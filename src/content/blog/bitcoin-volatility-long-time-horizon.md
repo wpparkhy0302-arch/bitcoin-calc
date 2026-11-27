@@ -20,7 +20,7 @@ This pattern is specific to the windows that have occurred *so far* in a relativ
 
 ## Why This Connects to the Halving Cycle
 
-Part of the reason 4-year windows specifically show up as a meaningful unit of time for Bitcoin is the block reward halving, which occurs roughly every four years and reduces the rate of new BTC issuance by half. Each halving has historically been followed, with varying lag and intensity, by a period of price appreciation — though each subsequent cycle has shown somewhat smaller percentage gains than the one before, as the asset has matured and its market capitalization has grown. We cover the halving mechanism and its historical price relationship in detail in [What Is the Bitcoin Halving](/what-is-bitcoin-halving-explained) and [Bitcoin's Halving Cycle History](/bitcoin-halving-cycle-price-history).
+Part of the reason 4-year windows specifically show up as a meaningful unit of time for Bitcoin is the block reward halving, which occurs roughly every four years and reduces the rate of new BTC issuance by half. Each halving has historically been followed, with varying lag and intensity, by a period of price appreciation — though each subsequent cycle has shown somewhat smaller percentage gains than the one before, as the asset has matured and its market capitalization has grown. We cover the halving mechanism and its historical price relationship in detail in [What Is the Bitcoin Halving](/blog/what-is-bitcoin-halving-explained) and [Bitcoin's Halving Cycle History](/blog/bitcoin-halving-cycle-price-history).
 
 ## The Part Long-Term Holding Doesn't Fix
 
@@ -38,7 +38,7 @@ There's an important distinction between how volatility looks in a retrospective
 
 ## Why Dollar-Cost Averaging Pairs Naturally With Long Horizons
 
-A long time horizon and a dollar-cost averaging schedule reinforce each other rather than being two separate strategies. DCA addresses the risk of a single bad entry price; a long horizon addresses the risk that any single multi-year stretch (including the one right after your entry) turns out badly before eventually recovering. Combined, they address two different dimensions of the same underlying problem — not knowing, in advance, whether today is a good or bad day, month, or year to be holding this specific asset. Neither strategy requires that knowledge to still produce a reasonable outcome over a sufficiently long combined horizon. For the specific mechanics of how DCA reduces entry-timing risk, see [Dollar-Cost Averaging Into Bitcoin](/dollar-cost-averaging-bitcoin-explained).
+A long time horizon and a dollar-cost averaging schedule reinforce each other rather than being two separate strategies. DCA addresses the risk of a single bad entry price; a long horizon addresses the risk that any single multi-year stretch (including the one right after your entry) turns out badly before eventually recovering. Combined, they address two different dimensions of the same underlying problem — not knowing, in advance, whether today is a good or bad day, month, or year to be holding this specific asset. Neither strategy requires that knowledge to still produce a reasonable outcome over a sufficiently long combined horizon. For the specific mechanics of how DCA reduces entry-timing risk, see [Dollar-Cost Averaging Into Bitcoin](/blog/dollar-cost-averaging-bitcoin-explained).
 
 ## A Note on Survivorship and the Limits of This Argument
 

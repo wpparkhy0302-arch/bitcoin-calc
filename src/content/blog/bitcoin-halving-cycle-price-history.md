@@ -30,7 +30,7 @@ Looking across all four cycles, each successive cycle has produced a smaller per
 
 ## What This History Does and Doesn't Support
 
-This history supports the observation that halvings have, so far, preceded periods of substantial price appreciation with a lag of roughly 12-18 months. It does not support treating any specific percentage gain as a repeatable formula for the next cycle, and it does not account for structural changes (like ETF approval) that may make future cycles behave differently from the four that have occurred so far. We discuss this uncertainty directly in [Is the 4-Year Bitcoin Cycle Still Relevant in 2026?](/is-4-year-bitcoin-cycle-still-relevant-2026)
+This history supports the observation that halvings have, so far, preceded periods of substantial price appreciation with a lag of roughly 12-18 months. It does not support treating any specific percentage gain as a repeatable formula for the next cycle, and it does not account for structural changes (like ETF approval) that may make future cycles behave differently from the four that have occurred so far. We discuss this uncertainty directly in [Is the 4-Year Bitcoin Cycle Still Relevant in 2026?](/blog/is-4-year-bitcoin-cycle-still-relevant-2026)
 
 ## The Timing Lag, Cycle by Cycle
 
@@ -55,7 +55,7 @@ The price figures cited throughout this article are widely-cited approximations 
 
 ## See the Mechanism Behind the History
 
-For the technical explanation of why halvings happen on this schedule and what they directly change, see [What Is the Bitcoin Halving](/what-is-bitcoin-halving-explained). To model your own long-term accumulation plan across multiple cycle lengths, try the [Freedom Planner](/freedom).
+For the technical explanation of why halvings happen on this schedule and what they directly change, see [What Is the Bitcoin Halving](/blog/what-is-bitcoin-halving-explained). To model your own long-term accumulation plan across multiple cycle lengths, try the [Freedom Planner](/freedom).
 
 ---
 

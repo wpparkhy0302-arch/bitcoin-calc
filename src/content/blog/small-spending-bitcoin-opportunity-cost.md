@@ -32,7 +32,7 @@ Even though the calculator treats $50/week as one lump amount, it's worth separa
 
 - **Streaming subscriptions** are easy to audit — most people have at least one service they're paying for but barely use. Canceling the least-used one and redirecting that specific amount is a low-friction way to free up money for an opportunity-cost strategy without feeling deprived.
 - **Takeout** has a replacement cost (cooking at home) that isn't zero, so the "savings" from cutting takeout is really the difference between takeout cost and groceries cost, not the full amount.
-- **Coffee** is the category most people overestimate in isolation and underestimate in aggregate — a $4–6 daily habit adds up to $1,460–2,190/year on its own, which is why it shows up as the classic example in opportunity-cost discussions (see our [dedicated coffee habit breakdown](/coffee-habit-bitcoin-opportunity-cost-decade) for a full decade-long walkthrough).
+- **Coffee** is the category most people overestimate in isolation and underestimate in aggregate — a $4–6 daily habit adds up to $1,460–2,190/year on its own, which is why it shows up as the classic example in opportunity-cost discussions (see our [dedicated coffee habit breakdown](/blog/coffee-habit-bitcoin-opportunity-cost-decade) for a full decade-long walkthrough).
 
 The honest exercise isn't "cut everything." It's identifying the portion of your small recurring spending that you wouldn't actually miss, and treating only that portion as redirectable.
 

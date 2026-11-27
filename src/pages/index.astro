@@ -345,7 +345,6 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     }
     .ad-slot-wrap{padding:16px 24px}
   </style>
-  <!-- Google AdSense — replace ca-pub-2204132369832933 with your publisher ID -->
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2204132369832933" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -383,19 +382,6 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 </div>
 
 <div class="wrap">
-
-  <!-- AD SLOT 1: Below Hero -->
-  <div class="ad-slot-wrap">
-    <div class="ad-slot">
-      <ins class="adsbygoogle"
-           style="display:block"
-           data-ad-client="ca-pub-2204132369832933"
-           data-ad-slot="1111111111"
-           data-ad-format="auto"
-           data-full-width-responsive="true"></ins>
-      <script is:inline>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-    </div>
-  </div>
 
   <!-- 01 THE SPEND -->
   <div class="sec-head">
@@ -597,29 +583,6 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
       </div>
     </div>
 
-    <!-- AD SLOT 2: Inside Results, Above StackFreedom Banner -->
-    <div style="margin-bottom:16px">
-      <div class="ad-slot">
-        <ins class="adsbygoogle"
-             style="display:block"
-             data-ad-client="ca-pub-2204132369832933"
-             data-ad-slot="2222222222"
-             data-ad-format="auto"
-             data-full-width-responsive="true"></ins>
-        <script is:inline>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-      </div>
-    </div>
-
-    <!-- STACKFREEDOM -->
-    <div class="sf-banner">
-      <div class="sf-left">
-        <div class="sf-eyebrow">stackfreedom.io</div>
-        <div class="sf-headline" data-i18n="sf_headline">Stop spending. Start stacking.</div>
-        <div class="sf-sub" data-i18n="sf_sub">Take control of your financial future with Bitcoin.</div>
-      </div>
-      <a href="/freedom" class="btn-sf">Freedom Planner →</a>
-    </div>
-
   </div><!-- /results -->
 
   <!-- ═══ EXPLAINER ═══════════════════════════════ -->
@@ -634,16 +597,16 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     <p>The calculator runs three steps on every calculation. First, it converts your recurring spend into a total dollar amount based on your chosen frequency and time horizon (for example, a daily $5 habit over 10 years becomes $5 × 365 × 10 = $18,250). Second, it divides that total by the BTC price you entered to estimate how much Bitcoin that spending would have purchased. Third, it compounds the entered BTC price forward using your selected annual growth rate (CAGR) across your chosen number of years, then multiplies that projected future price by your accumulated BTC to estimate a future portfolio value. Every number in your results — total spent, BTC accumulated, projected future price, and portfolio value — follows directly from those three steps.</p>
 
     <h3>How Bear, Base, Bull, and Hyperbull Were Chosen</h3>
-    <p>The four CAGR presets (Bear 15%, Base 21%, Bull 35%, Hyperbull 55%) are fixed reference points spanning a conservative-to-aggressive range, not a statistical forecast or a guarantee of any kind. Bear sits below Bitcoin's historical long-run average as a deliberately conservative floor. Base is a moderate middle value. Bull and Hyperbull reflect increasingly optimistic assumptions closer to some of Bitcoin's more favorable historical multi-year stretches. We explain the reasoning behind each tier — and how to pick one that matches your own view — in <a href="/bear-base-bull-hyperbull-scenarios-explained">this breakdown of the four scenarios</a>. You're never limited to these four presets either: the underlying slider accepts any custom CAGR from 5% to 60%.</p>
+    <p>The four CAGR presets (Bear 15%, Base 21%, Bull 35%, Hyperbull 55%) are fixed reference points spanning a conservative-to-aggressive range, not a statistical forecast or a guarantee of any kind. Bear sits below Bitcoin's historical long-run average as a deliberately conservative floor. Base is a moderate middle value. Bull and Hyperbull reflect increasingly optimistic assumptions closer to some of Bitcoin's more favorable historical multi-year stretches. We explain the reasoning behind each tier — and how to pick one that matches your own view — in <a href="/blog/bear-base-bull-hyperbull-scenarios-explained">this breakdown of the four scenarios</a>. You're never limited to these four presets either: the underlying slider accepts any custom CAGR from 5% to 60%.</p>
 
     <h3>Two Worked Examples</h3>
-    <p><strong>Example 1 — Daily coffee, 10 years, Base case:</strong> A $5/day habit totals $18,250 spent over a decade. At a 21% CAGR, the projected portfolio value is meaningfully higher than the total spent, though the exact multiple depends entirely on the BTC price you entered as your starting point — try it yourself with today's live price.</p>
-    <p><strong>Example 2 — One-time $2,000 lump sum, 5 years, Bear vs. Hyperbull:</strong> Switch the frequency to "Once" and enter $2,000. Running this through Bear (15%) produces a noticeably different outcome than running it through Hyperbull (55%) — compounding even a moderate percentage difference over 5 years produces a wide range, which is exactly why comparing multiple scenarios side by side matters more than trusting any single number.</p>
+    <p><strong>Example 1 — Daily coffee, 10 years, Base case:</strong> A $5/day habit totals $18,250 spent over a decade. Because the model buys all of that Bitcoin at the price you enter and then grows that price at 21% a year, the result is $18,250 × 1.21<sup>10</sup> ≈ <strong>$122,800</strong> — about 6.7× the money spent. Notice that the starting BTC price cancels out of the final dollar figure: it changes how much BTC you accumulate, but not the projected dollar value. That is also the model's biggest simplification — in reality a daily habit is bought gradually over the decade, so early purchases compound for ten years and the last ones barely compound at all. Treat the headline number as an upper-bound illustration, and use the <a href="/dca-vs-lumpsum">DCA vs Lump Sum tool</a> to see how gradual buying played out against real historical prices.</p>
+    <p><strong>Example 2 — One-time $2,000 lump sum, 5 years, Bear vs. Hyperbull:</strong> Switch the frequency to "Once" and enter $2,000. Bear (15%) projects roughly <strong>$4,000</strong> (2,000 × 1.15<sup>5</sup>), Base (21%) about <strong>$5,200</strong>, Bull (35%) about <strong>$9,000</strong>, and Hyperbull (55%) about <strong>$17,800</strong> — a more than 4× spread from the same $2,000, purely from the growth assumption, which is exactly why comparing multiple scenarios side by side matters more than trusting any single number.</p>
 
     <h3>Limitations and Risks</h3>
     <p>This tool models a hypothetical scenario using an assumed constant annual growth rate. Real Bitcoin price history has never moved in a smooth, constant line — it moves through sharp rallies and severe multi-year drawdowns, sometimes losing more than 70% of its value before recovering. A constant-CAGR projection smooths over all of that real-world volatility, which makes the math easy to follow but means no single projected number here should be mistaken for a prediction. Bitcoin is a highly volatile, speculative asset, and this calculator is for educational and illustrative purposes only — not investment advice.</p>
 
-    <p>For the full field-by-field walkthrough of every input and output, see our <a href="/how-to-use-lattecalc-calculator-guide">complete calculator guide</a>, or check the <a href="/faq">FAQ</a> for answers to the most common questions about how this tool works.</p>
+    <p>For the full field-by-field walkthrough of every input and output, see our <a href="/blog/how-to-use-lattecalc-calculator-guide">complete calculator guide</a>, or check the <a href="/faq">FAQ</a> for answers to the most common questions about how this tool works.</p>
 
   </div>
 
@@ -658,15 +621,15 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
         <h4 data-i18n="footer_tools">Calculator Tools</h4>
         <ul>
           <li><a href="/" data-i18n="footer_opportunity">Opportunity Cost</a></li>
-          <li><a href="/#" data-i18n="footer_dca">DCA Calculator</a></li>
-          <li><a href="/#" data-i18n="footer_converter">Currency Converter</a></li>
+          <li><a href="/dca-vs-lumpsum" data-i18n="footer_dca">DCA vs Lump Sum</a></li>
+          <li><a href="/freedom" data-i18n="footer_freedom">Freedom Planner</a></li>
         </ul>
       </div>
       <div class="footer-col">
         <h4 data-i18n="footer_learn">Learn More</h4>
         <ul>
           <li><a href="/faq" data-i18n="footer_faq">FAQ</a></li>
-          <li><a href="https://www.lattecalc.com/freedom">StackFreedom.io</a></li>
+          <li><a href="/blog">Blog</a></li>
           <li><a href="https://bitcoin.org" target="_blank" rel="noopener">Bitcoin.org</a></li>
         </ul>
       </div>
@@ -712,7 +675,7 @@ const T = {
     sf_headline:'Stop spending. Start stacking.', sf_sub:'Take control of your financial future with Bitcoin.', sf_btn:'Visit StackFreedom →',
     tip_head:'Support this tool', tip_sub:'Send a Bitcoin or Lightning tip. Paste your address below to save it.',
     footer_tools:'Calculator Tools', footer_learn:'Learn More', footer_legal:'Legal',
-    footer_opportunity:'Opportunity Cost', footer_dca:'DCA Calculator', footer_converter:'Currency Converter',
+    footer_opportunity:'Opportunity Cost', footer_dca:'DCA vs Lump Sum', footer_freedom:'Freedom Planner',
     footer_faq:'FAQ', footer_disclaimer:'Disclaimer', footer_privacy:'Privacy Policy', footer_terms:'Terms of Use',
     footer_disc:'© 2026 LatteCalc · For informational purposes only · Not financial advice · Price data: CoinGecko',
     w_ok:'Valid address', w_err:'Invalid format',
@@ -737,7 +700,7 @@ const T = {
     sf_headline:'소비를 멈추고, 쌓기 시작하세요.', sf_sub:'비트코인으로 재정적 자유를 향해 나아가세요.', sf_btn:'StackFreedom 방문 →',
     tip_head:'이 도구를 응원해주세요', tip_sub:'비트코인 또는 라이트닝 팁을 보내세요.',
     footer_tools:'계산기 도구', footer_learn:'더 알아보기', footer_legal:'법적 고지',
-    footer_opportunity:'기회비용', footer_dca:'DCA 계산기', footer_converter:'환율 변환',
+    footer_opportunity:'기회비용', footer_dca:'적립식 vs 일시불', footer_freedom:'자유 플래너',
     footer_faq:'자주 묻는 질문', footer_disclaimer:'면책조항', footer_privacy:'개인정보처리방침', footer_terms:'이용약관',
     footer_disc:'© 2026 LatteCalc · 정보 제공 목적만, 투자 조언 아님 · 가격 데이터: CoinGecko',
     w_ok:'유효한 주소', w_err:'형식 오류',
@@ -762,7 +725,7 @@ const T = {
     sf_headline:'消費をやめて、積み立てを始めよう。', sf_sub:'ビットコインで経済的自由を掴もう。', sf_btn:'StackFreedomを見る →',
     tip_head:'このツールを応援する', tip_sub:'ビットコインまたはライトニングチップを送ってください。',
     footer_tools:'計算ツール', footer_learn:'さらに学ぶ', footer_legal:'法的事項',
-    footer_opportunity:'機会費用', footer_dca:'DCA計算機', footer_converter:'通貨換算',
+    footer_opportunity:'機会費用', footer_dca:'積立 vs 一括', footer_freedom:'フリーダムプランナー',
     footer_faq:'よくある質問', footer_disclaimer:'免責事項', footer_privacy:'プライバシーポリシー', footer_terms:'利用規約',
     footer_disc:'© 2026 LatteCalc · 情報提供目的のみ · 投資アドバイスではありません · 価格データ: CoinGecko',
     w_ok:'有効なアドレス', w_err:'無効なフォーマット',

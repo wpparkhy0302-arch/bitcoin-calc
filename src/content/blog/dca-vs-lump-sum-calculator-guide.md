@@ -34,7 +34,7 @@ Below the verdict, a chart plots both strategies' portfolio value over the relev
 
 ## Why Testing Multiple Scenarios Matters More Than Trusting One
 
-Whichever mode you're in, the single most informative way to use this tool is to deliberately re-run it with different inputs rather than treating your first result as definitive. In Backtest mode, try a window starting near a known cycle peak (e.g., late 2021) and compare it against a window starting near a known cycle bottom (e.g., late 2018 or late 2022) — the verdict will very likely flip between the two. In Projection mode, run the same horizon through Bear and then Hyperbull and notice how much the outcome range widens. Either way, the lesson is the same one covered in [DCA vs Lump Sum: What 10 Years of Bitcoin Price Data Actually Shows](/dca-vs-lump-sum-bitcoin-data): which strategy "wins" depends heavily on the scenario, not on an inherent property of either strategy.
+Whichever mode you're in, the single most informative way to use this tool is to deliberately re-run it with different inputs rather than treating your first result as definitive. In Backtest mode, try a window starting near a known cycle peak (e.g., late 2021) and compare it against a window starting near a known cycle bottom (e.g., late 2018 or late 2022) — the verdict will very likely flip between the two. In Projection mode, run the same horizon through Bear and then Hyperbull and notice how much the outcome range widens. Either way, the lesson is the same one covered in [DCA vs Lump Sum: What 10 Years of Bitcoin Price Data Actually Shows](/blog/dca-vs-lump-sum-bitcoin-data): which strategy "wins" depends heavily on the scenario, not on an inherent property of either strategy.
 
 ## What Neither Mode Can Tell You
 
@@ -42,7 +42,7 @@ Historical Backtest mode tells you what actually happened in the past — a fact
 
 ## Where to Go From Here
 
-For the reasoning behind why DCA and lump sum each outperform under different conditions, see [Dollar-Cost Averaging Into Bitcoin](/dollar-cost-averaging-bitcoin-explained). For a single-habit, forward-looking projection with the same four CAGR scenarios used in Projection mode here, use the [main Opportunity Cost Calculator](/).
+For the reasoning behind why DCA and lump sum each outperform under different conditions, see [Dollar-Cost Averaging Into Bitcoin](/blog/dollar-cost-averaging-bitcoin-explained). For a single-habit, forward-looking projection with the same four CAGR scenarios used in Projection mode here, use the [main Opportunity Cost Calculator](/).
 
 ---
 

@@ -33,7 +33,7 @@ This isn't a blanket argument that all short-term activity is irrational. Rebala
 
 ## A Simpler Default
 
-For most people without a professional trading background, specialized tools, and a demonstrated track record, a long-term holding strategy — ideally combined with dollar-cost averaging rather than a single lump-sum entry — removes the need to be right about short-term timing at all. It trades the (unrealistic) promise of beating the market on every swing for the much more achievable goal of capturing the asset's overall trajectory over a multi-year period, with far lower friction costs and far less day-to-day decision fatigue. We cover why longer horizons specifically tend to smooth out Bitcoin's volatility in [Why Bitcoin's Volatility Doesn't Matter If Your Time Horizon Is Long Enough](/bitcoin-volatility-long-time-horizon).
+For most people without a professional trading background, specialized tools, and a demonstrated track record, a long-term holding strategy — ideally combined with dollar-cost averaging rather than a single lump-sum entry — removes the need to be right about short-term timing at all. It trades the (unrealistic) promise of beating the market on every swing for the much more achievable goal of capturing the asset's overall trajectory over a multi-year period, with far lower friction costs and far less day-to-day decision fatigue. We cover why longer horizons specifically tend to smooth out Bitcoin's volatility in [Why Bitcoin's Volatility Doesn't Matter If Your Time Horizon Is Long Enough](/blog/bitcoin-volatility-long-time-horizon).
 
 ## The Survivorship Problem With Trading Success Stories
 

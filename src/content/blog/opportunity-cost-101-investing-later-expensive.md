@@ -27,7 +27,7 @@ Saver A and Saver B put in roughly the same total cash by year 10, but Saver A's
 
 Bitcoin makes this dynamic more visible than almost any other asset because its volatility is so pronounced. Someone who decided to "wait for a dip" in 2019 because $4,000 felt expensive compared to 2015's sub-$300 prices would have watched the price pass $60,000 two years later. Someone who decided to "wait for a dip" after the 2021 peak might have gotten their wish during the 2022 bear market — but only if they were actually ready to buy into what felt, at the time, like a continuing collapse. The honest version of "waiting for a dip" requires buying into fear, not just waiting for a lower number to appear on a screen while your conviction evaporates along with the price.
 
-This is precisely why dollar-cost averaging — buying a fixed amount on a fixed schedule regardless of price — exists as a strategy. It removes the requirement to correctly predict both the top and the bottom, which is a much harder problem than most people give it credit for. For a deeper breakdown of how DCA performs against trying to time a single large purchase, see our guide on [dollar-cost averaging into Bitcoin](/dollar-cost-averaging-bitcoin-explained).
+This is precisely why dollar-cost averaging — buying a fixed amount on a fixed schedule regardless of price — exists as a strategy. It removes the requirement to correctly predict both the top and the bottom, which is a much harder problem than most people give it credit for. For a deeper breakdown of how DCA performs against trying to time a single large purchase, see our guide on [dollar-cost averaging into Bitcoin](/blog/dollar-cost-averaging-bitcoin-explained).
 
 ## The Three Places Opportunity Cost Hides
 

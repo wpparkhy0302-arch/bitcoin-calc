@@ -40,7 +40,7 @@ It's worth being direct about DCA's weakness, because most explanations gloss ov
 
 ## Choosing a DCA Frequency
 
-Weekly and monthly are the two most common schedules, and the difference between them is smaller than people expect — both approaches are "averaging," just at different resolutions. The practical decision usually comes down to cash flow (does income arrive weekly, biweekly, or monthly?) and transaction costs (more frequent purchases can mean more cumulative fees, depending on the platform). We cover this comparison in more depth in [Weekly vs Monthly DCA](/weekly-vs-monthly-dca-bitcoin).
+Weekly and monthly are the two most common schedules, and the difference between them is smaller than people expect — both approaches are "averaging," just at different resolutions. The practical decision usually comes down to cash flow (does income arrive weekly, biweekly, or monthly?) and transaction costs (more frequent purchases can mean more cumulative fees, depending on the platform). We cover this comparison in more depth in [Weekly vs Monthly DCA](/blog/weekly-vs-monthly-dca-bitcoin).
 
 ## What DCA Doesn't Solve
 

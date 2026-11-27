@@ -53,17 +53,23 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     h1{font-size:clamp(28px,5vw,44px);font-weight:900;letter-spacing:-.03em;line-height:1.1;margin-bottom:20px}
     .desc{font-size:17px;color:var(--text2);line-height:1.65;margin-bottom:36px;padding-bottom:32px;border-bottom:1px solid var(--border)}
 
-    /* Ad slot */
-    .ad-slot{background:var(--bg2);border:1px dashed var(--border);border-radius:10px;min-height:90px;margin:32px 0;display:flex;align-items:center;justify-content:center;padding:8px}
 
     /* Article content */
-    .content h2{font-size:22px;font-weight:800;color:var(--text);margin:36px 0 14px;letter-spacing:-.01em}
-    .content h3{font-size:18px;font-weight:700;color:var(--text);margin:28px 0 10px}
-    .content p{font-size:16px;line-height:1.75;color:#334155;margin-bottom:18px}
-    .content ul,.content ol{padding-left:22px;margin-bottom:18px;display:flex;flex-direction:column;gap:8px}
-    .content li{font-size:16px;line-height:1.65;color:#334155}
-    .content strong{color:var(--text);font-weight:700}
+    .content :global(h2){font-size:22px;font-weight:800;color:var(--text);margin:36px 0 14px;letter-spacing:-.01em}
+    .content :global(h3){font-size:18px;font-weight:700;color:var(--text);margin:28px 0 10px}
+    .content :global(p){font-size:16px;line-height:1.75;color:#334155;margin-bottom:18px}
+    .content :global(ul),.content :global(ol){padding-left:22px;margin-bottom:18px;display:flex;flex-direction:column;gap:8px}
+    .content :global(li){font-size:16px;line-height:1.65;color:#334155}
+    .content :global(strong){color:var(--text);font-weight:700}
 
+    .content :global(table){width:100%;border-collapse:collapse;margin:8px 0 24px;font-size:15px}
+    .content :global(th),.content :global(td){border:1px solid var(--border);padding:10px 12px;text-align:left}
+    .content :global(th){background:var(--bg2);font-weight:700}
+    .content :global(a){text-decoration:underline}
+    .author-box{margin-top:40px;padding:20px;border:1px solid var(--border);border-radius:12px;background:var(--bg2)}
+    .author-name{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--text2);margin-bottom:8px}
+    .author-box p{font-size:14px;line-height:1.65;color:#334155}
+    .author-note{margin-top:8px;font-size:12px !important;color:var(--text2) !important}
     .back-link{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--blue);margin-top:32px;padding:8px 14px;border:1px solid var(--border);border-radius:8px;transition:all .12s}
     .back-link:hover{background:#eaf1fb;border-color:var(--blue)}
 
@@ -82,25 +88,19 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 </nav>
 
 <div class="container">
-  <div class="post-meta">{fmtDate(post.data.pubDate)} · by Hyunsu Park (Crypto SOO)</div>
+  <div class="post-meta">{fmtDate(post.data.pubDate)} · by <a href="/about">Hyunsu Park (Crypto SOO)</a></div>
   <h1>{post.data.title}</h1>
   <p class="desc">{post.data.description}</p>
-
-  <!-- Ad: Above article -->
-  <div class="ad-slot">
-    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2204132369832933" data-ad-slot="5555555555" data-ad-format="auto" data-full-width-responsive="true"></ins>
-    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-  </div>
 
   <article class="content">
     <Content/>
   </article>
 
-  <!-- Ad: Below article -->
-  <div class="ad-slot">
-    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2204132369832933" data-ad-slot="6666666666" data-ad-format="auto" data-full-width-responsive="true"></ins>
-    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-  </div>
+  <aside class="author-box">
+    <div class="author-name">About the author</div>
+    <p><strong>Hyunsu Park</strong> runs <strong>Crypto SOO (크립토수)</strong>, a Korean YouTube channel focused on Bitcoin's four-year halving cycle and long-term holding. He builds and maintains LatteCalc's calculators and writes the guides on this site. Price figures in these articles are approximate and drawn from CoinGecko and Binance public data. <a href="/about">More about LatteCalc →</a></p>
+    <p class="author-note">Educational content only — not financial advice. Bitcoin is highly volatile and you can lose money.</p>
+  </aside>
 
   <a href="/blog" class="back-link">← Back to Blog</a>
 </div>

@@ -253,61 +253,17 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     </div>
   </div>
 
-  <!-- LIGHTNING TIP -->
+  <!-- PRIVACY -->
   <div class="faq-section">
-    <div class="faq-section-title">Support & Tip</div>
+    <div class="faq-section-title">Privacy</div>
 
     <div class="faq-item">
       <button class="faq-q" onclick="toggle(this)">
-        <span class="faq-q-text">How can I send a tip to support this tool?</span>
+        <span class="faq-q-text">Is my personal data stored?</span>
         <span class="faq-q-icon">+</span>
       </button>
       <div class="faq-a">
-        <p>If LatteCalc has been useful to you, you can send a tip via <strong>Phantom Wallet</strong>. Click the <strong>Copy</strong> button next to any address below and send from your wallet app.</p>
-        <div class="wallet-list">
-          <div class="wallet-item">
-            <div class="wallet-icon">₿</div>
-            <div class="wallet-info">
-              <div class="wallet-label">Bitcoin</div>
-              <div class="wallet-addr" id="faq-addr-btc">bc1q3nk3fm66477ug2rpy68zmz0kuh4f89xk82lwqr</div>
-            </div>
-            <button class="btn-wallet-copy" onclick="copyWallet('faq-addr-btc',this)">Copy</button>
-          </div>
-          <div class="wallet-item">
-            <div class="wallet-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512" width="12" height="19" fill="currentColor"><path d="M311.9 260.8L160 353.6 8 260.8 160 0l151.9 260.8zM160 383.4L8 290.6 160 512l152-221.4-152 92.8z"/></svg></div>
-            <div class="wallet-info">
-              <div class="wallet-label">Ethereum</div>
-              <div class="wallet-addr" id="faq-addr-eth">0xfa72F4A7cC80D116685b7d25E6b13840c8fC2715</div>
-            </div>
-            <button class="btn-wallet-copy" onclick="copyWallet('faq-addr-eth',this)">Copy</button>
-          </div>
-          <div class="wallet-item">
-            <div class="wallet-icon">◎</div>
-            <div class="wallet-info">
-              <div class="wallet-label">Solana</div>
-              <div class="wallet-addr" id="faq-addr-sol">8xraZfsmzJUgLdHYsiruwZDGPux8wGrP1RXVQpb8QHzQ</div>
-            </div>
-            <button class="btn-wallet-copy" onclick="copyWallet('faq-addr-sol',this)">Copy</button>
-          </div>
-          <div class="wallet-item">
-            <div class="wallet-icon">⚡</div>
-            <div class="wallet-info">
-              <div class="wallet-label">Bitcoin (Lightning)</div>
-              <div class="wallet-addr" id="faq-addr-ln">scrappypurple954@walletofsatoshi.com</div>
-            </div>
-            <button class="btn-wallet-copy" onclick="copyWallet('faq-addr-ln',this)">Copy</button>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="faq-item">
-      <button class="faq-q" onclick="toggle(this)">
-        <span class="faq-q-text">Is my personal data or wallet information stored?</span>
-        <span class="faq-q-icon">+</span>
-      </button>
-      <div class="faq-a">
-        <p>No personal data is collected. The wallet addresses shown on this site are the <strong>site owner's addresses</strong> for receiving tips — they are static and read-only. No user data is sent to any server.</p>
+        <p>No. Every calculation runs in your browser, and the numbers you enter are not sent to or stored on our servers. The site uses Google Analytics and Google AdSense, which may set cookies — see the <a href="/privacy-policy">Privacy Policy</a> for details.</p>
       </div>
     </div>
   </div>
@@ -324,16 +280,6 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
       <div class="faq-a">
         <p><strong>No.</strong> LatteCalc is a hypothetical modeling tool for educational and entertainment purposes only. All projections are speculative. Past Bitcoin performance does not guarantee future results.</p>
         <p>Bitcoin is a highly volatile asset. Do not make financial decisions based solely on this calculator. Consult a qualified financial advisor before making any investment.</p>
-      </div>
-    </div>
-
-    <div class="faq-item">
-      <button class="faq-q" onclick="toggle(this)">
-        <span class="faq-q-text">What is StackFreedom?</span>
-        <span class="faq-q-icon">+</span>
-      </button>
-      <div class="faq-a">
-        <p><a href="https://www.lattecalc.com/freedom">StackFreedom.io</a> is a resource for Bitcoiners focused on financial independence through Bitcoin accumulation. LatteCalc links to StackFreedom as a complementary tool — there is no financial relationship.</p>
       </div>
     </div>
   </div>
@@ -364,14 +310,6 @@ function toggle(btn){
   const wasOpen = item.classList.contains('open');
   document.querySelectorAll('.faq-item.open').forEach(el=>el.classList.remove('open'));
   if(!wasOpen) item.classList.add('open');
-}
-async function copyWallet(id, btn){
-  const v = document.getElementById(id).textContent.trim();
-  try{
-    await navigator.clipboard.writeText(v);
-    btn.textContent='Copied!'; btn.classList.add('done');
-    setTimeout(()=>{ btn.textContent='Copy'; btn.classList.remove('done') },2000);
-  }catch(e){}
 }
 </script>
 </body>
