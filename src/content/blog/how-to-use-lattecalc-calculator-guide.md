@@ -53,7 +53,7 @@ After clicking **Calculate the Cost**, the results section expands with several 
 
 ## A Worked Example
 
-Enter "Daily Coffee," $5, Daily frequency, a 10-year horizon, and select the Base scenario. The calculator will show your total spend (~$18,250), the BTC that amount would purchase at the current live price, and the projected portfolio value 10 years out at a 21% CAGR. Switch to Bear and then Bull without changing anything else, and compare how much the projected outcome range shifts — that comparison is more informative than any single scenario's number in isolation.
+Enter "Daily Coffee," $5, Daily frequency, a 10-year horizon, and select the Base scenario. The calculator will show your total spend (~$18,250), the BTC those daily purchases would accumulate, and the projected portfolio value 10 years out at a 21% CAGR — roughly $54,800, about 3× what you spent. Switch to Bear and then Bull without changing anything else, and compare how much the projected outcome range shifts — that comparison is more informative than any single scenario's number in isolation.
 
 ## Understanding the "Once" Frequency Option
 
@@ -61,7 +61,7 @@ Most of the frequency options (Daily, Weekly, Bi-Weekly, Monthly) model a recurr
 
 ## Why the BTC Price Field Matters More Than It Looks
 
-It's easy to skip past the BTC Price field since it auto-fills with a live price, but it quietly controls a meaningful part of your result. Because the calculator computes "BTC Accumulated" as your total spend divided by this price, a higher entered price produces less accumulated BTC for the same dollar amount, and a lower entered price produces more. This is worth testing deliberately: try entering a historically low price (say, a price from a past bear-market low) versus the current live price, holding everything else constant, to see how dramatically the BTC Accumulated figure shifts. This isn't a flaw in the tool — it's an accurate reflection of how much a given dollar amount actually buys at different points in Bitcoin's price history, and it's exactly the dynamic that makes buying consistently through both high and low prices (dollar-cost averaging) different from a single lump-sum purchase at one specific price point.
+It's easy to skip past the BTC Price field since it auto-fills with a live price, but it quietly controls a meaningful part of your result. The calculator uses this price for your first purchase and grows it at your chosen CAGR for every later purchase, so a higher entered price produces less accumulated BTC for the same dollar amount, and a lower entered price produces more. (The projected dollar value doesn't change, because the growth rate alone sets the multiple — but the BTC figure does.) This is worth testing deliberately: try entering a historically low price (say, a price from a past bear-market low) versus the current live price, holding everything else constant, to see how dramatically the BTC Accumulated figure shifts. This isn't a flaw in the tool — it's an accurate reflection of how much a given dollar amount actually buys at different points in Bitcoin's price history, and it's exactly the dynamic that makes buying consistently through both high and low prices (dollar-cost averaging) different from a single lump-sum purchase at one specific price point.
 
 ## Using the Share Feature Responsibly
 

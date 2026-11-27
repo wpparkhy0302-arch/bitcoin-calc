@@ -594,13 +594,13 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
   <div class="explainer">
 
     <h3>The Formula Behind Every Result</h3>
-    <p>The calculator runs three steps on every calculation. First, it converts your recurring spend into a total dollar amount based on your chosen frequency and time horizon (for example, a daily $5 habit over 10 years becomes $5 × 365 × 10 = $18,250). Second, it divides that total by the BTC price you entered to estimate how much Bitcoin that spending would have purchased. Third, it compounds the entered BTC price forward using your selected annual growth rate (CAGR) across your chosen number of years, then multiplies that projected future price by your accumulated BTC to estimate a future portfolio value. Every number in your results — total spent, BTC accumulated, projected future price, and portfolio value — follows directly from those three steps.</p>
+    <p>The calculator runs three steps on every calculation. First, it converts your recurring spend into a total dollar amount based on your chosen frequency and time horizon (for example, a daily $5 habit over 10 years becomes $5 × 365 × 10 = $18,250). Second, it simulates buying Bitcoin on every one of those purchase dates: the first purchase uses the BTC price you entered, and each later purchase uses that price grown forward at your selected annual growth rate (CAGR) to that date — so a dollar spent in year 1 buys more BTC than a dollar spent in year 9. Third, it projects the BTC price to your target year at the same CAGR and multiplies it by the total BTC accumulated to estimate a future portfolio value. A one-time ("Once") amount is bought entirely at the entered price. Every number in your results — total spent, BTC accumulated, projected future price, and portfolio value — follows directly from those three steps.</p>
 
     <h3>How Bear, Base, Bull, and Hyperbull Were Chosen</h3>
     <p>The four CAGR presets (Bear 15%, Base 21%, Bull 35%, Hyperbull 55%) are fixed reference points spanning a conservative-to-aggressive range, not a statistical forecast or a guarantee of any kind. Bear sits below Bitcoin's historical long-run average as a deliberately conservative floor. Base is a moderate middle value. Bull and Hyperbull reflect increasingly optimistic assumptions closer to some of Bitcoin's more favorable historical multi-year stretches. We explain the reasoning behind each tier — and how to pick one that matches your own view — in <a href="/blog/bear-base-bull-hyperbull-scenarios-explained">this breakdown of the four scenarios</a>. You're never limited to these four presets either: the underlying slider accepts any custom CAGR from 5% to 60%.</p>
 
     <h3>Two Worked Examples</h3>
-    <p><strong>Example 1 — Daily coffee, 10 years, Base case:</strong> A $5/day habit totals $18,250 spent over a decade. Because the model buys all of that Bitcoin at the price you enter and then grows that price at 21% a year, the result is $18,250 × 1.21<sup>10</sup> ≈ <strong>$122,800</strong> — about 6.7× the money spent. Notice that the starting BTC price cancels out of the final dollar figure: it changes how much BTC you accumulate, but not the projected dollar value. That is also the model's biggest simplification — in reality a daily habit is bought gradually over the decade, so early purchases compound for ten years and the last ones barely compound at all. Treat the headline number as an upper-bound illustration, and use the <a href="/dca-vs-lumpsum">DCA vs Lump Sum tool</a> to see how gradual buying played out against real historical prices.</p>
+    <p><strong>Example 1 — Daily coffee, 10 years, Base case:</strong> A $5/day habit totals $18,250 spent over a decade. Because the habit is bought a little at a time, the first $5 compounds for the full ten years while the last $5 barely compounds at all. Under a constant 21% growth assumption, the projected value comes to roughly <strong>$54,800</strong> — about 3× the money spent. (If you had instead put the whole $18,250 in on day one, the same assumption would give about $122,800 — which is why spreading purchases out produces a smaller number in a rising market.) Notice that the starting BTC price doesn't change the projected dollar value: it changes how much BTC you accumulate, but the growth assumption alone sets the multiple. To see how gradual buying played out against real historical prices instead of a smooth growth rate, use the <a href="/dca-vs-lumpsum">DCA vs Lump Sum tool</a>.</p>
     <p><strong>Example 2 — One-time $2,000 lump sum, 5 years, Bear vs. Hyperbull:</strong> Switch the frequency to "Once" and enter $2,000. Bear (15%) projects roughly <strong>$4,000</strong> (2,000 × 1.15<sup>5</sup>), Base (21%) about <strong>$5,200</strong>, Bull (35%) about <strong>$9,000</strong>, and Hyperbull (55%) about <strong>$17,800</strong> — a more than 4× spread from the same $2,000, purely from the growth assumption, which is exactly why comparing multiple scenarios side by side matters more than trusting any single number.</p>
 
     <h3>Limitations and Risks</h3>
@@ -977,8 +977,19 @@ function calculate(){
   // Core maths
   const mult          = FREQ_MULT[activeFreq];
   const totalUSD      = activeFreq === 'once' ? amountUSD : amountUSD * mult * years;
-  const btcAmt        = btcNow > 0 ? totalUSD / btcNow : 0;
-  const futureBTCprice = btcNow * Math.pow(1 + cagr / 100, years);
+  // Each recurring purchase is bought at the projected price on its own date
+  // (price grows at the CAGR from today), so early buys compound longer than late ones.
+  const g             = 1 + cagr / 100;
+  const nBuys         = activeFreq === 'once' ? 1 : Math.round(mult * years);
+  const perBuyUSD     = amountUSD;
+  let btcAmt = 0;
+  if (btcNow > 0) {
+    for (let i = 0; i < nBuys; i++) {
+      const t = activeFreq === 'once' ? 0 : i / mult;   // years from today
+      btcAmt += perBuyUSD / (btcNow * Math.pow(g, t));
+    }
+  }
+  const futureBTCprice = btcNow * Math.pow(g, years);
   const portfolioUSD  = btcAmt * futureBTCprice;
 
   // Display currency conversions

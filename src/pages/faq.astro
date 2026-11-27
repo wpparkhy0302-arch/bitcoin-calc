@@ -168,8 +168,8 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
         <p>The calculator takes three inputs: your spend amount, frequency, and a projected Bitcoin CAGR. It then:</p>
         <ul>
           <li><strong>Totals your spending</strong> over the chosen time horizon (amount × frequency × years).</li>
-          <li><strong>Calculates BTC accumulated</strong> by dividing total spend by the current BTC price — assuming you bought BTC with every dollar instead.</li>
-          <li><strong>Projects future value</strong> by compounding that BTC amount at the selected CAGR: <code>Future Price = Current Price × (1 + CAGR)^years</code></li>
+          <li><strong>Simulates each purchase</strong> on its own date. The first buy uses the BTC price you entered; each later buy uses that price grown at the selected CAGR to that date, so earlier purchases get more BTC per dollar.</li>
+          <li><strong>Projects future value</strong> by multiplying the total BTC accumulated by the projected target-year price: <code>Future Price = Entered Price × (1 + CAGR)^years</code></li>
         </ul>
         <p>The result is the <em>opportunity cost</em> — what your portfolio could be worth if you had stacked Bitcoin instead of spending.</p>
       </div>
@@ -183,10 +183,10 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
       <div class="faq-a">
         <p>Each scenario represents a different Bitcoin annual growth assumption (CAGR):</p>
         <ul>
-          <li><span class="tag tag-bear">Bear 10%</span> Conservative — similar to gold or real estate historical returns.</li>
-          <li><span class="tag tag-base">Base 21%</span> Moderate — roughly aligned with Bitcoin's long-term declining CAGR trend.</li>
-          <li><span class="tag tag-bull">Bull 40%</span> Optimistic — reflects sustained adoption-driven growth.</li>
-          <li><span class="tag tag-hyper">Hyperbull 60%</span> Aggressive — replicates early-era Bitcoin growth. High risk scenario.</li>
+          <li><span class="tag tag-bear">Bear 15%</span> Conservative — a deliberately cautious floor, well below Bitcoin's historical long-run average.</li>
+          <li><span class="tag tag-base">Base 21%</span> Moderate — a middle-of-the-range assumption.</li>
+          <li><span class="tag tag-bull">Bull 35%</span> Optimistic — reflects sustained adoption-driven growth.</li>
+          <li><span class="tag tag-hyper">Hyperbull 55%</span> Aggressive — closer to Bitcoin's strongest historical multi-year stretches. High risk scenario.</li>
         </ul>
         <p>You can also drag the CAGR slider freely to any value between 5% and 60%.</p>
       </div>
@@ -211,8 +211,8 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
         <span class="faq-q-icon">+</span>
       </button>
       <div class="faq-a">
-        <p>The current version uses <strong>today's BTC price</strong> as the purchase price for all accumulated BTC. This is a simplified model — it assumes you convert your habit spending to Bitcoin at the current price, then hold it to your target year.</p>
-        <p>A true DCA simulation would require fetching historical price data for every purchase date. This will be added in a future update.</p>
+        <p>Yes, in a simplified way. The main calculator treats a recurring habit as dollar-cost averaging: each purchase is made at a projected price that rises smoothly at your chosen CAGR, so it models <em>future</em> DCA rather than real past prices. Real prices never move in a smooth line, so actual results would differ.</p>
+        <p>To test DCA against <strong>real historical prices</strong>, use the <a href="/dca-vs-lumpsum">DCA vs Lump Sum calculator</a>, which runs a backtest on historical Binance daily data.</p>
       </div>
     </div>
   </div>
@@ -238,7 +238,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
         <span class="faq-q-icon">+</span>
       </button>
       <div class="faq-a">
-        <p>The calculator displays values in five currencies: <strong>USD, KRW, JPY, EUR, and GBP</strong>. Select your preferred currency from the top navigation bar. Exchange rates are pulled directly from CoinGecko's multi-currency price endpoint.</p>
+        <p>The calculator supports 11 currencies: <strong>USD, KRW, JPY, EUR, GBP, CAD, AUD, SGD, HKD, AED and INR</strong>. Pick one from the currency selector next to the amount field. Exchange rates are pulled directly from CoinGecko's multi-currency price endpoint.</p>
       </div>
     </div>
 
