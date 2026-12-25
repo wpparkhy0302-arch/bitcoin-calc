@@ -69,4 +69,4 @@ If you're thinking about a Bitcoin accumulation strategy with the roughly 4-year
 
 ---
 
-*Not financial advice. This article describes a protocol mechanism and historical observations, not investment guidance. — Hyunsu Park (Crypto SOO)*
+*Not financial advice. This article describes a protocol mechanism and historical observations, not investment guidance. — LatteCalc Editorial Team*

@@ -56,4 +56,4 @@ Pick a historical start date, an end date, and a purchase frequency in the [DCA 
 
 ---
 
-*Not financial advice. Historical examples are illustrative and approximate; past Bitcoin price behavior does not predict future performance. — Hyunsu Park (Crypto SOO)*
+*Not financial advice. Historical examples are illustrative and approximate; past Bitcoin price behavior does not predict future performance. — LatteCalc Editorial Team*

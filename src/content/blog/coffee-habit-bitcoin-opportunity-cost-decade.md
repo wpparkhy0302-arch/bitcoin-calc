@@ -72,4 +72,4 @@ Instead of trusting a single example with cherry-picked dates, plug in your own 
 
 ---
 
-*Not financial advice. This article and the linked calculators are for educational and illustrative purposes only. Bitcoin is a highly volatile asset; past performance does not predict future results. — Hyunsu Park (Crypto SOO)*
+*Not financial advice. This article and the linked calculators are for educational and illustrative purposes only. Bitcoin is a highly volatile asset; past performance does not predict future results. — LatteCalc Editorial Team*

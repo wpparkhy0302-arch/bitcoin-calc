@@ -50,4 +50,4 @@ The [Freedom Planner](/freedom) is built specifically around long-horizon Bitcoi
 
 ---
 
-*Not financial advice. Historical examples are illustrative; past performance across any time horizon does not guarantee future results. — Hyunsu Park (Crypto SOO)*
+*Not financial advice. Historical examples are illustrative; past performance across any time horizon does not guarantee future results. — LatteCalc Editorial Team*

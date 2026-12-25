@@ -67,4 +67,4 @@ Abstract arguments about compounding are easy to nod along with and easy to forg
 
 ---
 
-*Not financial advice. This article is for educational purposes only and does not constitute investment guidance. Bitcoin is highly volatile; all projections are illustrative, not guaranteed. — Hyunsu Park (Crypto SOO)*
+*Not financial advice. This article is for educational purposes only and does not constitute investment guidance. Bitcoin is highly volatile; all projections are illustrative, not guaranteed. — LatteCalc Editorial Team*

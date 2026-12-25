@@ -66,4 +66,4 @@ The [Bitcoin Opportunity Cost Calculator](/) lets you enter a recurring amount �
 
 ---
 
-*Not financial advice. Dollar-cost averaging reduces timing risk but does not eliminate investment risk. Bitcoin is highly volatile; all figures here are illustrative. — Hyunsu Park (Crypto SOO)*
+*Not financial advice. Dollar-cost averaging reduces timing risk but does not eliminate investment risk. Bitcoin is highly volatile; all figures here are illustrative. — LatteCalc Editorial Team*

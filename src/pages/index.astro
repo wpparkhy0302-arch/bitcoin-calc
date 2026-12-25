@@ -1045,8 +1045,9 @@ function calculate(){
     satsPerUnit.toLocaleString('en-US') + ` sats / ${curSym}1`;
 
   // ── SHARE TEXT (always English) ──────────────────
+  const habitLabel = /habit$/i.test(label) ? label : `${label} habit`;
   const shareStr =
-    `I just calculated that my ${freqLabel} $${amountUSD.toFixed(2)} ${label} habit ` +
+    `I just calculated that my ${freqLabel} $${amountUSD.toFixed(2)} ${habitLabel} ` +
     `could be worth ${fmtUSD(portfolioUSD)} in Bitcoin by ${targetYear}.\n\n` +
     `That's ${fmtBTC(btcAmt)} — stacked instead of spent.\n\n` +
     `Based on ${cagr}% annual BTC return (${document.getElementById('cagr-scenario-label').textContent}).\n\n` +

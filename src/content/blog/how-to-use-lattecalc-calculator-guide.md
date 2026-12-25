@@ -73,4 +73,4 @@ If you want to compare a recurring-purchase strategy (DCA) against a single lump
 
 ---
 
-*Not financial advice. All projections are hypothetical and for educational purposes; actual results will differ from any scenario shown. — Hyunsu Park (Crypto SOO)*
+*Not financial advice. All projections are hypothetical and for educational purposes; actual results will differ from any scenario shown. — LatteCalc Editorial Team*

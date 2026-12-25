@@ -57,4 +57,4 @@ Open the [calculator](/), enter your own habit and time horizon, and click throu
 
 ---
 
-*Not financial advice. These scenarios are illustrative reference points, not forecasts or guarantees of future performance. — Hyunsu Park (Crypto SOO)*
+*Not financial advice. These scenarios are illustrative reference points, not forecasts or guarantees of future performance. — LatteCalc Editorial Team*

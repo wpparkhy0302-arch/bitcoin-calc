@@ -50,4 +50,4 @@ The [Opportunity Cost Calculator](/) lets you compare a 1-year, 5-year, 10-year,
 
 ---
 
-*Not financial advice. Historical patterns do not guarantee future performance. Bitcoin remains a highly volatile, speculative asset. — Hyunsu Park (Crypto SOO)*
+*Not financial advice. Historical patterns do not guarantee future performance. Bitcoin remains a highly volatile, speculative asset. — LatteCalc Editorial Team*

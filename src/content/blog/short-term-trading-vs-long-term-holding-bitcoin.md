@@ -57,4 +57,4 @@ Rather than trying to estimate what active trading might return (a genuinely dif
 
 ---
 
-*Not financial advice. This article does not recommend any specific trading or investment strategy. Short-term trading and long-term holding both carry significant risk of loss. — Hyunsu Park (Crypto SOO)*
+*Not financial advice. This article does not recommend any specific trading or investment strategy. Short-term trading and long-term holding both carry significant risk of loss. — LatteCalc Editorial Team*

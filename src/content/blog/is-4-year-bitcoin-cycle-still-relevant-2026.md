@@ -52,4 +52,4 @@ See the detailed cycle-by-cycle price history in [Bitcoin's Halving Cycle Histor
 
 ---
 
-*Not financial advice. This article presents an open market debate for educational purposes and does not predict future price behavior. — Hyunsu Park (Crypto SOO)*
+*Not financial advice. This article presents an open market debate for educational purposes and does not predict future price behavior. — LatteCalc Editorial Team*

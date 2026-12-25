@@ -62,4 +62,4 @@ The [LatteCalc calculator](/) lets you select Daily, Weekly, Bi-Weekly, or Month
 
 ---
 
-*Not financial advice. This article is for educational purposes only and does not account for your specific platform's fee structure or tax treatment. — Hyunsu Park (Crypto SOO)*
+*Not financial advice. This article is for educational purposes only and does not account for your specific platform's fee structure or tax treatment. — LatteCalc Editorial Team*

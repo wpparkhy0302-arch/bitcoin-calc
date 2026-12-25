@@ -74,4 +74,4 @@ Add up your own streaming, takeout, and coffee spending for a single week — mo
 
 ---
 
-*Not financial advice. This article is for educational and illustrative purposes only. Bitcoin is a highly volatile asset and all projected scenarios are hypothetical, not guaranteed outcomes. — Hyunsu Park (Crypto SOO)*
+*Not financial advice. This article is for educational and illustrative purposes only. Bitcoin is a highly volatile asset and all projected scenarios are hypothetical, not guaranteed outcomes. — LatteCalc Editorial Team*

@@ -46,4 +46,4 @@ For the reasoning behind why DCA and lump sum each outperform under different co
 
 ---
 
-*Not financial advice. Historical backtests describe what has already happened; projections are hypothetical and not guaranteed. — Hyunsu Park (Crypto SOO)*
+*Not financial advice. Historical backtests describe what has already happened; projections are hypothetical and not guaranteed. — LatteCalc Editorial Team*

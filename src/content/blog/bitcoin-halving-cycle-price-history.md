@@ -59,4 +59,4 @@ For the technical explanation of why halvings happen on this schedule and what t
 
 ---
 
-*Not financial advice. Historical price figures are approximate and provided for illustrative purposes; past cycle behavior does not predict future cycles. — Hyunsu Park (Crypto SOO)*
+*Not financial advice. Historical price figures are approximate and provided for illustrative purposes; past cycle behavior does not predict future cycles. — LatteCalc Editorial Team*
