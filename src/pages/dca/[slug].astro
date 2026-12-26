@@ -1,0 +1,13 @@
+---
+import PseoCalculatorPage from '../../components/PseoCalculatorPage.astro';
+import { PHASE1_PSEO_PAGES } from '../../data/pseoPages';
+
+export function getStaticPaths() {
+  return PHASE1_PSEO_PAGES
+    .filter((p) => p.group === 'dca')
+    .map((page) => ({ params: { slug: page.slug }, props: { page } }));
+}
+
+const { page } = Astro.props;
+---
+<PseoCalculatorPage page={page} />

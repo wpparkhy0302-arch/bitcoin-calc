@@ -1,0 +1,164 @@
+---
+import { PHASE1_PSEO_PAGES } from '../../data/pseoPages';
+
+const siteOrigin = 'https://www.lattecalc.com';
+const hubPath = '/dca/';
+const hubLabel = 'DCA Calculators';
+const pageUrl = `${siteOrigin}${hubPath}`;
+
+const pages = PHASE1_PSEO_PAGES.filter((p) => p.group === 'dca');
+
+const pageTitle = 'Bitcoin DCA Calculators: Daily, Weekly & Monthly Plans | LatteCalc';
+const metaDescription =
+  'Free Bitcoin dollar-cost averaging calculators for $5, $10, $50, $100 and $500 plans. Compare 5, 10 and 20-year outcomes across four CAGR scenarios.';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'CollectionPage',
+      name: pageTitle,
+      url: pageUrl,
+      description: metaDescription,
+      isPartOf: { '@type': 'WebSite', name: 'LatteCalc', url: siteOrigin },
+      mainEntity: {
+        '@type': 'ItemList',
+        itemListElement: pages.map((p, i) => ({
+          '@type': 'ListItem',
+          position: i + 1,
+          name: p.h1,
+          url: `${siteOrigin}${hubPath}${p.slug}/`,
+        })),
+      },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteOrigin}/` },
+        { '@type': 'ListItem', position: 2, name: hubLabel, item: pageUrl },
+      ],
+    },
+  ],
+};
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-KMVG0NPRG5"></script>
+  <script is:inline>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-KMVG0NPRG5');
+  </script>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <meta name="description" content={metaDescription}/>
+  <title>{pageTitle}</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+  <link rel="canonical" href={pageUrl}/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2204132369832933" crossorigin="anonymous"></script>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)}/>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{--blue:#1763B6;--border:#e5e8eb;--bg:#fff;--bg2:#f7f8fa;--text:#0a0a0a;--text2:#5c6370;--font:'Inter',-apple-system,sans-serif}
+    html{font-family:var(--font);background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}
+    body{min-height:100vh;display:flex;flex-direction:column}
+    a{text-decoration:none;color:var(--blue)}
+    nav{background:var(--bg);border-bottom:1px solid var(--border);height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;position:sticky;top:0;z-index:100}
+    .nav-logo{font-size:16px;font-weight:800;color:var(--text);letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
+    .nd{width:7px;height:7px;border-radius:50%;background:var(--blue)}
+    .nav-links{display:flex;gap:4px}
+    .nl{padding:5px 12px;font-size:13px;font-weight:500;color:var(--text2);border-radius:7px;transition:all .12s}
+    .nl:hover,.nl.on{color:var(--blue);background:#eaf1fb}
+
+    .hero{padding:52px 24px 44px;border-bottom:1px solid var(--border);text-align:center}
+    .hero-inner{max-width:700px;margin:0 auto}
+    .eyebrow{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-bottom:14px;display:flex;align-items:center;justify-content:center;gap:8px}
+    .eyebrow::before{content:'';width:18px;height:2px;background:var(--blue)}
+    h1{font-size:clamp(32px,6vw,54px);font-weight:900;letter-spacing:-.04em;line-height:.98;margin-bottom:16px}
+    h1 .bl{color:var(--blue)}
+    .hero-sub{font-size:16px;color:var(--text2);line-height:1.6;max-width:560px;margin:0 auto}
+
+    .container{max-width:900px;margin:0 auto;padding:28px 24px 40px;flex:1;width:100%}
+    .crumbs{font-size:12px;color:var(--text2);margin-bottom:22px}
+    .crumbs a{color:var(--text2)}
+    .crumbs a:hover{color:var(--blue)}
+
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+    .calc-card{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:22px;display:flex;flex-direction:column;gap:10px;transition:border-color .15s,box-shadow .15s}
+    .calc-card:hover{border-color:var(--blue);box-shadow:0 4px 16px rgba(23,99,182,.08)}
+    .calc-tag{font-size:11px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.06em}
+    .calc-title{font-size:17px;font-weight:700;color:var(--text);line-height:1.4}
+    .calc-desc{font-size:13px;color:var(--text2);line-height:1.6;flex:1}
+    .calc-link{font-size:13px;font-weight:600;color:var(--blue)}
+
+    .more{margin-top:32px;padding:20px 22px;border:1px solid var(--border);border-radius:12px;background:var(--bg2)}
+    .more h2{font-size:16px;font-weight:800;letter-spacing:-.01em;margin-bottom:12px}
+    .more-links{display:flex;flex-wrap:wrap;gap:10px}
+    .more-links a{display:inline-block;font-size:13px;font-weight:600;color:var(--blue);border:1px solid var(--border);border-radius:8px;padding:8px 12px;background:var(--bg);transition:all .12s}
+    .more-links a:hover{border-color:var(--blue);background:#eaf1fb}
+
+    .disclaimer{margin-top:24px;padding:14px 16px;background:var(--bg2);border-radius:10px;font-size:12px;color:var(--text2);line-height:1.55}
+
+    footer{background:var(--bg2);border-top:1px solid var(--border);padding:20px 24px;text-align:center;font-size:12px;color:var(--text2)}
+  </style>
+</head>
+<body>
+<nav>
+  <a class="nav-logo" href="/"><span class="nd"></span>LatteCalc</a>
+  <div class="nav-links">
+    <a href="/" class="nl">Calculator</a>
+    <a href="/dca/" class="nl on">DCA</a>
+    <a href="/vs/" class="nl">Habit vs. Bitcoin</a>
+    <a href="/blog/" class="nl">Blog</a>
+    <a href="/faq/" class="nl">FAQ</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">Bitcoin DCA Calculators</div>
+    <h1><span class="bl">DCA</span> CALCULATORS.</h1>
+    <p class="hero-sub">Pick a recurring buy amount, adjust the Bitcoin price, and compare 5, 10, and 20-year projections under Bear 15%, Base 21%, Bull 35%, and Hyperbull 55% CAGR scenarios.</p>
+  </div>
+</div>
+
+<div class="container">
+  <div class="crumbs" aria-label="Breadcrumb">
+    <a href="/">Home</a> / <span>DCA Calculators</span>
+  </div>
+
+  <div class="grid">
+    {pages.map((p) => (
+      <a href={`${hubPath}${p.slug}/`} class="calc-card">
+        <div class="calc-tag">{p.eyebrow}</div>
+        <div class="calc-title">{p.h1}</div>
+        <div class="calc-desc">{p.introSummary}</div>
+        <div class="calc-link">Open calculator →</div>
+      </a>
+    ))}
+  </div>
+
+  <div class="more">
+    <h2>Related LatteCalc Tools &amp; Guides</h2>
+    <div class="more-links">
+      <a href="/dca-vs-lumpsum/">DCA vs. Lump Sum Calculator</a>
+      <a href="/freedom/">Bitcoin Freedom Number Calculator</a>
+      <a href="/vs/">Habit vs. Bitcoin Calculators</a>
+      <a href="/blog/dollar-cost-averaging-bitcoin-explained/">Dollar-Cost Averaging Bitcoin Explained</a>
+      <a href="/blog/weekly-vs-monthly-dca-bitcoin/">Weekly vs. Monthly Bitcoin DCA</a>
+      <a href="/blog/dca-vs-lump-sum-calculator-guide/">DCA vs. Lump Sum Calculator Guide</a>
+    </div>
+  </div>
+
+  <div class="disclaimer">
+    <strong>Educational illustration only:</strong> Numbers on these pages are mathematical projections based on fixed CAGR assumptions, not financial, tax, or investment advice. Past performance does not guarantee future returns. Exchange fees, spreads, slippage, and taxes are excluded. — <em>LatteCalc Editorial Team</em>
+  </div>
+</div>
+
+<footer>© 2026 LatteCalc · Editorial Team · <a href="/privacy-policy/">Privacy</a> · <a href="/contact/">Contact</a></footer>
+</body>
+</html>

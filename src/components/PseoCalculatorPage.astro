@@ -1,0 +1,369 @@
+---
+/**
+ * Shared template for LatteCalc pSEO pages (/dca/[slug]/ and /vs/[slug]/).
+ * Matches existing src/pages/blog/[slug].astro CSS tokens and per-purchase DCA math.
+ */
+import type { PseoPageConfig } from '../data/pseoPages';
+import { PHASE1_PSEO_PAGES } from '../data/pseoPages';
+
+interface Props {
+  page: PseoPageConfig;
+  defaultBtcPrice?: number;
+}
+
+const { page, defaultBtcPrice = 49348 } = Astro.props;
+const siteOrigin = 'https://www.lattecalc.com';
+const hubPath = page.group === 'dca' ? '/dca/' : '/vs/';
+const hubLabel = page.group === 'dca' ? 'DCA Calculators' : 'Habit vs. Bitcoin';
+const pageUrl = `${siteOrigin}${hubPath}${page.slug}/`;
+
+const FREQ_PER_YEAR: Record<string, number> = {
+  daily: 365,
+  weekly: 52,
+  monthly: 12,
+};
+
+const SCENARIOS = [
+  { key: 'bear', label: 'Bear 15%', cagr: 0.15 },
+  { key: 'base', label: 'Base 21%', cagr: 0.21 },
+  { key: 'bull', label: 'Bull 35%', cagr: 0.35 },
+  { key: 'hyperbull', label: 'Hyperbull 55%', cagr: 0.55 },
+];
+
+const HORIZONS = [5, 10, 20];
+
+// Exact match to src/pages/index.astro per-purchase DCA formula
+function calcDca(amount: number, frequency: string, years: number, cagr: number, btcNow: number) {
+  const n = FREQ_PER_YEAR[frequency] ?? 12;
+  const g = 1 + cagr;
+  const totalPurchases = Math.round(n * years);
+  let btcAmt = 0;
+  for (let i = 0; i < totalPurchases; i++) {
+    const priceAtI = btcNow * Math.pow(g, i / n);
+    btcAmt += amount / priceAtI;
+  }
+  const futurePrice = btcNow * Math.pow(g, years);
+  const value = btcAmt * futurePrice;
+  const spent = amount * totalPurchases;
+  return { spent, btcAmt, sats: Math.round(btcAmt * 1e8), futurePrice, value };
+}
+
+function fmtUsd(n: number) {
+  return '$' + Math.round(n).toLocaleString('en-US');
+}
+
+const matrix = HORIZONS.map((years) => {
+  const cols = SCENARIOS.map((sc) => ({
+    ...sc,
+    ...calcDca(page.amount, page.frequency, years, sc.cagr, defaultBtcPrice),
+  }));
+  return { years, spent: cols[0].spent, cols };
+});
+
+const sensitivities = [0.5, 1, 2].map((mult) => {
+  const amt = Number((page.amount * mult).toFixed(2));
+  return {
+    amt,
+    y10Bear: calcDca(amt, page.frequency, 10, 0.15, defaultBtcPrice).value,
+    y10Base: calcDca(amt, page.frequency, 10, 0.21, defaultBtcPrice).value,
+    y20Base: calcDca(amt, page.frequency, 20, 0.21, defaultBtcPrice).value,
+  };
+});
+
+const relatedPages = page.relatedSlugs
+  .map((s) => PHASE1_PSEO_PAGES.find((p) => p.slug === s))
+  .filter((p): p is PseoPageConfig => Boolean(p));
+
+// Production-ready JSON-LD (@graph): NO fake ratings, NO personal names
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebApplication',
+      name: `LatteCalc — ${page.seoTitle}`,
+      url: pageUrl,
+      description: page.metaDescription,
+      applicationCategory: 'FinanceApplication',
+      operatingSystem: 'All',
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+      author: { '@type': 'Organization', name: 'LatteCalc Editorial Team', url: siteOrigin },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteOrigin}/` },
+        { '@type': 'ListItem', position: 2, name: hubLabel, item: `${siteOrigin}${hubPath}` },
+        { '@type': 'ListItem', position: 3, name: page.h1, item: pageUrl },
+      ],
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: page.faqs.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: { '@type': 'Answer', text: item.a },
+      })),
+    },
+  ],
+};
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-KMVG0NPRG5"></script>
+  <script is:inline>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-KMVG0NPRG5');
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <title>{page.seoTitle} — LatteCalc</title>
+  <meta name="description" content={page.metaDescription} />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="canonical" href={pageUrl} />
+  <meta property="og:title" content={page.seoTitle} />
+  <meta property="og:description" content={page.metaDescription} />
+  <meta property="og:url" content={pageUrl} />
+  <meta property="og:type" content="website" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2204132369832933" crossorigin="anonymous"></script>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{--blue:#1763B6;--border:#e5e8eb;--bg:#fff;--bg2:#f7f8fa;--text:#0a0a0a;--text2:#5c6370;--font:'Inter',-apple-system,sans-serif}
+    html{font-family:var(--font);background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}
+    body{min-height:100vh;display:flex;flex-direction:column}
+    a{color:var(--blue);text-decoration:none}
+    nav{background:var(--bg);border-bottom:1px solid var(--border);height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;position:sticky;top:0;z-index:100}
+    .nav-logo{font-size:16px;font-weight:800;color:var(--text);display:flex;align-items:center;gap:8px}
+    .nd{width:7px;height:7px;border-radius:50%;background:var(--blue)}
+    .wrap{max-width:860px;margin:0 auto;padding:32px 20px 64px;width:100%}
+    .eyebrow{display:inline-block;background:#eff6ff;color:var(--blue);font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;margin-bottom:12px;letter-spacing:.03em}
+    h1{font-size:clamp(28px,4vw,40px);line-height:1.15;letter-spacing:-.03em;margin-bottom:12px}
+    .lead{font-size:16px;line-height:1.6;color:var(--text2);margin-bottom:24px}
+    .calc-card{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:32px}
+    .controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:16px}
+    .controls label{display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:600;color:var(--text2)}
+    .controls input,.controls select{padding:10px 12px;border:1px solid var(--border);border-radius:10px;font-size:15px;font-family:inherit;background:#fff;color:var(--text)}
+    .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+    .kpi{background:#fff;border:1px solid var(--border);border-radius:12px;padding:14px}
+    .kpi-label{font-size:12px;color:var(--text2);margin-bottom:4px}
+    .kpi-val{font-size:24px;font-weight:800;color:var(--text)}
+    .kpi-sub{font-size:12px;color:var(--blue);margin-top:2px}
+    section{margin-top:36px}
+    h2{font-size:22px;letter-spacing:-.02em;margin-bottom:12px}
+    p,li{font-size:15px;line-height:1.65;color:#1f2937}
+    ul{padding-left:20px;display:flex;flex-direction:column;gap:8px}
+    .tbl-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:12px}
+    table{width:100%;border-collapse:collapse;font-size:14px}
+    th,td{padding:12px 14px;border-bottom:1px solid var(--border);text-align:right;white-space:nowrap}
+    th:first-child,td:first-child{text-align:left;font-weight:600}
+    thead th{background:var(--bg2);font-size:12px;color:var(--text2);text-transform:uppercase;letter-spacing:.03em}
+    tr:last-child td{border-bottom:none}
+    details{border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:10px;background:#fff}
+    summary{font-weight:600;cursor:pointer;font-size:15px}
+    details p{margin-top:8px;color:var(--text2);font-size:14px}
+    .links-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+    .link-card{display:block;border:1px solid var(--border);border-radius:12px;padding:14px;color:var(--text);font-weight:600;font-size:14px}
+    .link-card:hover{border-color:var(--blue);background:#f8fbff}
+    .disclaimer{margin-top:36px;padding:14px 16px;background:var(--bg2);border-radius:10px;font-size:12px;color:var(--text2);line-height:1.55}
+    .formula{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:12px 14px;font-size:13px;overflow-x:auto;margin-top:10px}
+    footer{margin-top:auto;border-top:1px solid var(--border);padding:20px 24px;font-size:12px;color:var(--text2);text-align:center}
+  </style>
+</head>
+<body>
+  <nav>
+    <a class="nav-logo" href="/"><span class="nd"></span>LatteCalc</a>
+    <div style="display:flex;gap:16px;font-size:13px;font-weight:600">
+      <a href="/dca-vs-lumpsum/">DCA vs Lump Sum</a>
+      <a href="/freedom/">Freedom</a>
+      <a href="/blog/">Blog</a>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <div aria-label="Breadcrumb" style="font-size:12px;color:var(--text2);display:block;margin-bottom:14px">
+      <a href="/">Home</a> / <a href={hubPath}>{hubLabel}</a> / <span>{page.slug}</span>
+    </div>
+
+    <span class="eyebrow">{page.eyebrow}</span>
+    <h1>{page.h1}</h1>
+    <p class="lead">{page.introSummary}</p>
+
+    <!-- Instant Server-Rendered Calculator + Live Client Recalc -->
+    <div class="calc-card" id="pseo-calc" data-default-btc={defaultBtcPrice}>
+      <div class="controls">
+        <label>Amount (USD)
+          <input id="c-amount" type="number" min="1" step="1" value={page.amount} />
+        </label>
+        <label>Frequency
+          <select id="c-freq">
+            <option value="daily" selected={page.frequency === 'daily'}>Daily</option>
+            <option value="weekly" selected={page.frequency === 'weekly'}>Weekly</option>
+            <option value="monthly" selected={page.frequency === 'monthly'}>Monthly</option>
+          </select>
+        </label>
+        <label>Horizon (Years)
+          <select id="c-years">
+            <option value="5">5 Years</option>
+            <option value="10" selected>10 Years</option>
+            <option value="20">20 Years</option>
+          </select>
+        </label>
+        <label>Start BTC Price ($)
+          <input id="c-btc" type="number" min="1000" step="100" value={defaultBtcPrice} />
+        </label>
+      </div>
+      <div class="kpis">
+        <div class="kpi">
+          <div class="kpi-label">Total Principal</div>
+          <div class="kpi-val" id="k-spent">{fmtUsd(matrix[1].spent)}</div>
+          <div class="kpi-sub">Before fees &amp; taxes</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Base Case (21% CAGR)</div>
+          <div class="kpi-val" id="k-base">{fmtUsd(matrix[1].cols[1].value)}</div>
+          <div class="kpi-sub" id="k-sats">{matrix[1].cols[1].sats.toLocaleString('en-US')} sats est.</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Bear Case (15% CAGR)</div>
+          <div class="kpi-val" id="k-bear">{fmtUsd(matrix[1].cols[0].value)}</div>
+          <div class="kpi-sub">Conservative model</div>
+        </div>
+      </div>
+    </div>
+
+    <section>
+      <h2>5, 10, and 20-Year Scenario Comparison</h2>
+      <p style="margin-bottom:12px;color:var(--text2)">
+        Pre-computed using an illustrative starting price of <strong>{fmtUsd(defaultBtcPrice)}/BTC</strong>.
+      </p>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Horizon (Spent)</th>
+              <th>Bear 15%</th>
+              <th>Base 21%</th>
+              <th>Bull 35%</th>
+              <th>Hyperbull 55%</th>
+            </tr>
+          </thead>
+          <tbody>
+            {matrix.map((row) => (
+              <tr>
+                <td>{row.years} Years ({fmtUsd(row.spent)})</td>
+                {row.cols.map((col) => <td>{fmtUsd(col.value)}</td>)}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>Sensitivity: 0.5×, 1×, and 2× {page.frequency} Amount</h2>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>{page.frequency} Amount</th>
+              <th>10Y Bear (15%)</th>
+              <th>10Y Base (21%)</th>
+              <th>20Y Base (21%)</th>
+            </tr>
+          </thead>
+          <tbody>
+            {sensitivities.map((s) => (
+              <tr>
+                <td>{fmtUsd(s.amt)}/{page.frequency}</td>
+                <td>{fmtUsd(s.y10Bear)}</td>
+                <td>{fmtUsd(s.y10Base)}</td>
+                <td>{fmtUsd(s.y20Base)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>How LatteCalc Computes These Numbers</h2>
+      <p>Every scheduled contribution buys BTC at the modeled price at that interval, then values the total stack at the horizon price:</p>
+      <div class="formula">btcAmt = Σ [ amount / (btcNow × (1 + cagr)^(i / n)) ] ,  value = btcAmt × btcNow × (1 + cagr)^years</div>
+    </section>
+
+    <section>
+      <h2>{page.contextHeading}</h2>
+      <ul>
+        {page.contextBullets.map((b) => <li>{b}</li>)}
+      </ul>
+    </section>
+
+    <section>
+      <h2>Frequently Asked Questions</h2>
+      {page.faqs.map((item) => (
+        <details>
+          <summary>{item.q}</summary>
+          <p>{item.a}</p>
+        </details>
+      ))}
+    </section>
+
+    <section>
+      <h2>Related Calculators &amp; Guides</h2>
+      <div class="links-grid">
+        {relatedPages.map((rp) => (
+          <a class="link-card" href={`${rp.group === 'dca' ? '/dca/' : '/vs/'}${rp.slug}/`}>
+            {rp.h1} →
+          </a>
+        ))}
+        {page.relatedBlogLinks.map((bl) => (
+          <a class="link-card" href={bl.href}>{bl.label} →</a>
+        ))}
+        <a class="link-card" href="/freedom/">Bitcoin Freedom Number Calculator →</a>
+      </div>
+    </section>
+
+    <div class="disclaimer">
+      <strong>Educational illustration only:</strong> Numbers on this page are mathematical projections based on fixed CAGR assumptions, not financial, tax, or investment advice. Past performance does not guarantee future returns. Exchange fees, spreads, slippage, and taxes are excluded. — <em>LatteCalc Editorial Team</em>
+    </div>
+  </main>
+
+  <footer>© 2026 LatteCalc · Editorial Team · <a href="/privacy-policy/">Privacy</a> · <a href="/contact/">Contact</a></footer>
+
+  <script is:inline>
+    (function () {
+      const FREQ = { daily: 365, weekly: 52, monthly: 12 };
+      function calc(amount, freq, years, cagr, btcNow) {
+        const n = FREQ[freq] || 12;
+        const g = 1 + cagr;
+        const count = Math.round(n * years);
+        let btc = 0;
+        for (let i = 0; i < count; i++) btc += amount / (btcNow * Math.pow(g, i / n));
+        return { spent: amount * count, value: btc * btcNow * Math.pow(g, years), sats: Math.round(btc * 1e8) };
+      }
+      function fmt(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+      function update() {
+        const amt = Math.max(1, Number(document.getElementById('c-amount').value) || 1);
+        const freq = document.getElementById('c-freq').value;
+        const yrs = Number(document.getElementById('c-years').value) || 10;
+        const btcNow = Math.max(1000, Number(document.getElementById('c-btc').value) || 49348);
+        const base = calc(amt, freq, yrs, 0.21, btcNow);
+        const bear = calc(amt, freq, yrs, 0.15, btcNow);
+        document.getElementById('k-spent').textContent = fmt(base.spent);
+        document.getElementById('k-base').textContent = fmt(base.value);
+        document.getElementById('k-bear').textContent = fmt(bear.value);
+        document.getElementById('k-sats').textContent = base.sats.toLocaleString('en-US') + ' sats est.';
+      }
+      ['c-amount', 'c-freq', 'c-years', 'c-btc'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('input', update);
+      });
+    })();
+  </script>
+</body>
+</html>
